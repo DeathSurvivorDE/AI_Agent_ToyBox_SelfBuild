@@ -9,6 +9,19 @@ def get_files_info(working_directory: str, directory: str = ".") -> str:
 
         if not valid_target_dir: return f'ERROR: Cannot list "{directory}" as it is outside the permitted working directory'
         if not os.path.isdir(target_dir): return f'ERROR: "{directory}" is not a directory'
-        return f'Success: "{directory}" is within the working directory'
+        result:str = f'Success: "{directory}" is within the working directory\n'
+
+        lFiles:list[str] = os.listdir(target_dir)
+        lTup_files: list[tuple[str, int, bool]] = []
+        for objects in lFiles:
+            strFile = target_dir+"/"+objects
+            file_size = os.path.getsize(strFile)
+            is_dir = os.path.isdir(strFile)
+
+            lTup_files.append((objects, file_size ,is_dir))
+
+        for items in lTup_files:
+            result += f"- {items[0]}: file_size={items[1]} bytes, is_dir={items[2]}\n"
+        return result
     except Exception as e:
         return f"ERROR: {e}"
