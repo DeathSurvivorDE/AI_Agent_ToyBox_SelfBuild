@@ -1,6 +1,7 @@
 import os
 from dotenv import load_dotenv
 import argparse
+from prompts import system_prompt
 
 load_dotenv()
 api_key = os.environ.get("OPENROUTER_API_KEY")
@@ -14,6 +15,9 @@ parser.add_argument("--verbose", action="store_true", help="Enable verbose detai
 args = parser.parse_args()
 
 call_messages:list[dict[str, str]] = [
+    {
+        "role":"system", "content": system_prompt
+    },
     {
         "role": "user", "content": args.user_prompt
     },
