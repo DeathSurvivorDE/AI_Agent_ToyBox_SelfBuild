@@ -1,6 +1,28 @@
 from os.path import abspath, normpath, join, commonpath, isfile
 import subprocess
 
+schema_run_python_file = {
+    "type": "function",
+    "function":{
+        "name": "run_python_file",
+        "description": "runs a python file stored in a specified directory relative to the working directroy, with the provided arguments",
+        "parameters":{
+            "required":["file_path"],
+            "type": "object",
+                "properties": {
+                    "file_path": {
+                        "type": "string",
+                        "description": "file path to the python file that is to be run, relative to the working directory (default in the working directroy itself)"
+                    },
+                    "arguments": {
+                        "type": "array",
+                        "items": "string",
+                        "description": "list of srings representing the arguments, that are to be provided to the python file to be run as intendet"
+                    }
+                }
+            }
+        }
+    }
 
 def run_python_file(working_directory:str, file_path:str, args: list[str]|None=None) -> str:
     try:
