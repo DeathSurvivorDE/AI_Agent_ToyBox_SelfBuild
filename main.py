@@ -1,7 +1,10 @@
 import os
 from dotenv import load_dotenv
 import argparse
+import json
+from openai.lib import _tools
 from prompts import system_prompt
+from call_function import available_functions
 
 load_dotenv()
 api_key = os.environ.get("OPENROUTER_API_KEY")
@@ -29,13 +32,19 @@ client = OpenAI(
 )
 response = client.chat.completions.create(
     model="openrouter/free",
-    messages = call_messages
+    messages = call_messages,
+    tools = available_functions,
 )
 
 if response.usage == None: raise RuntimeError("Usage information response is none! potentially failed API request.")
 promt_token = response.usage.prompt_tokens
 response_token = response.usage.completion_tokens
 
+message = response.choices[0].message
+if not message.tool_calls is None:
+    for tool_call in message.tool_calls:
+        function_args = json.loads(tool_call.function.arguments or {})
+        print(f" Calling function: {tool_call.function.name}({function_args})")
 
 if args.verbose:
     print(
