@@ -14,7 +14,7 @@ schema_run_python_file = {
                         "type": "string",
                         "description": "file path to the python file that is to be run, relative to the working directory (default in the working directroy itself)"
                     },
-                    "arguments": {
+                    "args": {
                         "type": "array",
                         "items": "string",
                         "description": "list of srings representing the arguments, that are to be provided to the python file to be run as intendet"
