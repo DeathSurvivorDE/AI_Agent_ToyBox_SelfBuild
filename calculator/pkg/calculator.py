@@ -12,10 +12,10 @@ class Calculator:
             "/": lambda a, b: a / b,
         }
         self.precedence: dict[str, int] = {
-            "+": 2,
-            "-": 2,
-            "*": 3,
-            "/": 3,
+            "+": 3,
+            "-": 1,
+            "*": 2,
+            "/": 2,
         }
 
     def evaluate(self, expression: str) -> float | None:

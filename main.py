@@ -5,6 +5,7 @@ import json
 from openai.lib import _tools
 from prompts import system_prompt
 from call_function import available_functions,call_function
+import time
 
 load_dotenv()
 api_key = os.environ.get("OPENROUTER_API_KEY")
@@ -65,7 +66,7 @@ def main() -> int:
             {response.choices[0].message.content}
             """)
             return 0
-
+        time.sleep(15)
     print(f"Max itteration Caount reached w/o compleating all toolcalls!\n\nexecution abboarded!!")
     exit(1)
 
